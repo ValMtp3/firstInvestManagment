@@ -1,14 +1,41 @@
-from views import login, logout, add_investment, update_investment, delete_investment, add_transaction, \
+import mysql.connector
+
+from views import user_login, logout, investment_add, update_investment, delete_investment, add_transaction, \
     update_transaction, delete_transaction
+
+mydb = mysql.connector.connect(
+    host="localhost",
+    port=3306,
+    user="admin",
+    password="password",
+    database="investManagment"
+)
+
+curseur = mydb.cursor()
+
+
+def test_database_connection():
+    try:
+        curseur.execute("SELECT DATABASE()")  # utiliser le curseur spécifié précédemment
+        result = curseur.fetchone()
+        if result:
+            print("Connecté à la base de données :", result[0])
+        else:
+            print("Pas de base de données sélectionnée ou connexion non réussie.")
+    except mysql.connector.Error as err:
+        print("Une erreur s'est produite :", err)
+
 
 # Code principal pour exécuter l'application
 if __name__ == '__main__':
+    # Test de la connexion à la base de données
+    test_database_connection()
     # Exécuter la fonction de connexion
-    user = login('john_doe', 'password123')
+    user = user_login('john_doe', 'password')
     if user:
         print('Connexion réussie')
         # Ajouter un nouvel investissement
-        investment1 = add_investment('Action Apple', 1000, '2022-01-01')
+        investment1 = investment_add('Action Apple', 1000, '2022-01-01')
         # Modifier un investissement
         update_investment(investment1, 'Action Amazon', 2000, '2022-02-01')
         # Supprimer un investissement
