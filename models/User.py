@@ -2,56 +2,52 @@ import mysql.connector
 
 
 class User:
-    def __init__(self, username, password, email):
-        self.username = username
-        self.password = password
+    def __init__(self, email, password):
         self.email = email
+        self.password = password
 
 
 # Créer un nouvel utilisateur
-user1 = User('john_doe', 'password123', 'john.doe@example.com')
+user1 = User('jean.dupont@example.com', 'password')
 
 
-def get_user_by_username(username):
-    # Connexion à la base de données MySQL
+def get_user_by_email(email):
+    print(f"Getting user with email: {email}")
     conn = mysql.connector.connect(
-        host='localhost',
-        user='myuser',
-        password='mypassword',
-        database='mydatabase'
+        host="localhost",
+        port=3306,
+        user="admin",
+        password="password",
+        database="investManagment"
     )
     cursor = conn.cursor()
 
-    # Requête SQL pour récupérer l'utilisateur à partir de son nom d'utilisateur
-    query = 'SELECT * FROM users WHERE username = %s'
-    cursor.execute(query, (username,))
+    query = 'SELECT * FROM utilisateur WHERE email = %s'
+    cursor.execute(query, (email,))
 
-    # Récupérer le résultat de la requête
     result = cursor.fetchone()
 
-    # Fermer la connexion à la base de données
     conn.close()
 
-    # Vérifier si un utilisateur a été trouvé
     if result:
-        # Créer un objet User à partir des données de la base de données
-        user = User(result[0], result[1], result[2])
+        print(f"Found user: {result}")
+        user = User(result[3], result[4])
         return user
     else:
+        print("No user found")
         return None
 
 
-def login(username, password):
-    # Vérifier si l'utilisateur existe dans la base de données
-    user = get_user_by_username(username)
+def login(email, password):
+    print(f"Logging in with email: {email} and password: {password}")
+    user = get_user_by_email(email)
     if user and user.password == password:
         return user
     else:
         return None
 
-
 # Connexion d'un utilisateur
-user = login('john_doe', 'password123')
+user = login('jean.dupont@example.com', 'password')
 if user:
     print('Connexion réussie')
 else:

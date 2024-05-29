@@ -1,34 +1,34 @@
+from db import mydb, cursor
+
+
 class Investment:
-    def __init__(self, name, amount, date):
-        self.name = name
-        self.amount = amount
-        self.date = date
+    def __init__(self, id_utilisateur, nom_entreprise, symbole_boursier, secteur_activite, id_investissement):
+        self.id_utilisateur = id_utilisateur
+        self.nom_entreprise = nom_entreprise
+        self.symbole_boursier = symbole_boursier
+        self.secteur_activite = secteur_activite
+        self.id_investissement = id_investissement
+
+
+def update_investment(investment, new_name):
+    investment.nom_entreprise = new_name
+    query = "UPDATE Investissement SET nom_entreprise=%s WHERE id_investissement=%s"
+    cursor.execute(query, (investment.nom_entreprise, investment.id_investissement))
+    mydb.commit()
 
 
 # Ajouter un nouvel investissement
-investment1 = Investment('Action Apple', 1000, '2022-01-01')
-
-
-def update_investment(investment, new_name, new_amount, new_date):
-    investment.name = new_name
-    investment.amount = new_amount
-    investment.date = new_date
-
-
+investment1 = Investment(6, 'TotalEnergies', 'TOTB', 'Energie', 7)
 # Modifier un investissement
-update_investment(investment1, 'Action Amazon', 2000, '2022-02-01')
+update_investment(investment1, 'Action Amazon')
 
 
-def delete_investment(investment):
-    # Supprimer l'investissement de la base de données
-    delete_investment_from_db(investment)
+def add_investment(id_investissement, id_utilisateur, nom_entreprise, symbole_boursier, secteur_activite):
+    if not all([id_investissement, id_utilisateur, nom_entreprise, symbole_boursier, secteur_activite]):
+        raise ValueError("Tous les paramètres doivent être non nuls et non vides")
 
+    query = "INSERT INTO Investissement (id_investissement, id_utilisateur, nom_entreprise, symbole_boursier, secteur_activite) VALUES (%s, %s, %s, %s, %s)"
+    cursor.execute(query, (id_investissement, id_utilisateur, nom_entreprise, symbole_boursier, secteur_activite))
+    mydb.commit()
+    return cursor.lastrowid
 
-# Supprimer un investissement
-delete_investment(investment1)
-
-def add_investment(name, amount, date):
-    investment = Investment(name, amount, date)
-    # Here you can add the logic to add the investment to a database if needed
-    print('Investment added')
-    return investment

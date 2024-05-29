@@ -19,14 +19,6 @@ def update_transaction(transaction, new_type, new_amount, new_date):
 update_transaction(transaction1, 'vente', 200, '2022-02-01')
 
 
-def delete_transaction(transaction):
-    # Supprimer la transaction de la base de données
-    delete_transaction_from_db(transaction)
-
-
-# Supprimer une transaction
-delete_transaction(transaction1)
-
 def add_transaction(type, amount, date):
     transaction = Transaction(type, amount, date)
     # Here you can add the logic to add the transaction to a database if needed
